@@ -1,0 +1,38 @@
+<div class="card">
+  <div class="lab-notice"><strong>LAB E01/E02</strong> · Comentários renderizam HTML bruto (XSS stored)</div>
+  <a href="/" style="font-size:13px; color:#888;">← Voltar</a>
+  <h1 style="margin: 0.5rem 0 0.25rem;"><%= @book.title %></h1>
+  <p style="color:#888; font-size:14px; margin-bottom:1rem;"><%= @book.author %></p>
+  <p style="color:#555; line-height:1.65;"><%= @book.description %></p>
+  <div style="margin-top:1rem; font-size:16px; font-weight:600; color:#667eea;">
+    <%= @book.price > 0 ? "R$ #{format('%.2f', @book.price)}" : "Gratuito" %>
+  </div>
+</div>
+
+<h2 style="margin: 1.5rem 0 1rem;">Comentários (<%= @comments.count %>)</h2>
+
+<% @comments.each do |comment| %>
+  <div class="card" style="margin-bottom:0.75rem;">
+    <div style="font-size:12px; color:#aaa; margin-bottom:6px;">
+      <strong><%= comment.user.name %></strong> · <%= comment.created_at.strftime("%d/%m/%Y %H:%M") %>
+    </div>
+    <div class="comment-body"><%= raw(comment.body) %></div>
+  </div>
+<% end %>
+
+<% if logged_in? %>
+  <div class="card">
+    <h3 style="margin-bottom:1rem;">Adicionar comentário</h3>
+    <%= form_with url: book_comments_path(@book), method: :post do |f| %>
+      <div class="form-group">
+        <%= f.text_area :body, name: "comment[body]",
+            rows: 3, placeholder: "Escreva seu comentário..." %>
+      </div>
+      <%= f.submit "Publicar", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+<% else %>
+  <p style="color:#888; font-size:14px;">
+    <a href="/login">Faça login</a> para comentar.
+  </p>
+<% end %>

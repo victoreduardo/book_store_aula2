@@ -1,0 +1,27 @@
+<div class="lab-notice"><strong>LAB E01</strong> · Desafio IDOR: tente /orders/1, /orders/2, /orders/3...</div>
+<h1 style="margin-bottom:1.5rem;">Meus Pedidos</h1>
+
+<% if @orders.empty? %>
+  <div class="card"><p style="color:#888;">Nenhum pedido encontrado.</p></div>
+<% else %>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Livro</th><th>Total</th><th>Status</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><%= order.id %></td>
+            <td><%= order.book.title %></td>
+            <td>R$ <%= format('%.2f', order.total) %></td>
+            <td><span class="badge badge-user"><%= order.status %></span></td>
+            <td><a href="/orders/<%= order.id %>" style="font-size:13px;">Ver</a></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

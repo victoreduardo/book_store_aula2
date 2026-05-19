@@ -1,0 +1,15 @@
+<h1 style="margin-bottom:1.5rem;">📚 Catálogo</h1>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:1rem;">
+  <% @books.each do |book| %>
+    <div class="card" style="cursor:pointer;" onclick="location='<%= book_path(book) %>'">
+      <div style="font-size:32px; margin-bottom:0.5rem;">📖</div>
+      <h3 style="font-size:15px; margin-bottom:4px;"><%= book.title %></h3>
+      <p style="font-size:13px; color:#888; margin-bottom:0.5rem;"><%= book.author %></p>
+      <p style="font-size:13px; color:#555; line-height:1.5;"><%= book.description&.truncate(80) %></p>
+      <div style="margin-top:0.75rem; font-weight:600; color:#667eea;">
+        <%= book.price > 0 ? "R$ #{format('%.2f', book.price)}" : "Gratuito" %>
+      </div>
+    </div>
+  <% end %>
+</div>

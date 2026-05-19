@@ -1,0 +1,32 @@
+<div style="max-width:500px; margin:0 auto;">
+  <div class="card">
+    <div class="lab-notice">
+      <strong>LAB E02</strong> · Desafio 08 — alvo do CSRF financeiro
+    </div>
+    <h2 style="margin-bottom:0.5rem;">Transferir Créditos</h2>
+    <p style="font-size:13px; color:#888; margin-bottom:1.5rem;">
+      Seu saldo: <strong><%= current_user.credits %> créditos</strong>
+    </p>
+
+    <%= form_with url: transfers_path, method: :post do |f| %>
+      <div class="form-group">
+        <label>Destinatário</label>
+        <select name="transfer[recipient_id]" style="width:100%; padding:8px 12px; border:1px solid #ddd; border-radius:5px;">
+          <% @users.each do |user| %>
+            <option value="<%= user.id %>"><%= user.name %> (<%= user.email %>)</option>
+          <% end %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantidade (créditos)</label>
+        <%= f.number_field :amount, name: "transfer[amount]",
+            min: 1, max: current_user.credits, placeholder: "Ex: 50" %>
+      </div>
+      <div class="form-group">
+        <label>Nota (opcional)</label>
+        <%= f.text_field :note, name: "transfer[note]", placeholder: "Motivo da transferência" %>
+      </div>
+      <%= f.submit "Transferir", class: "btn btn-primary", style: "width:100%" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<a href="/orders" style="font-size:13px; color:#888;">← Pedidos</a>
+<div class="card" style="margin-top:1rem;">
+  <div class="lab-notice">
+    <strong>LAB E01</strong> · IDOR ativo — este pedido pertence a
+    <strong style="color:#ff6b6b;"><%= @order.user.email %></strong>
+  </div>
+  <h2 style="margin-bottom:1rem;">Pedido #<%= @order.id %></h2>
+  <table>
+    <tr><th>Proprietário</th><td><%= @order.user.email %></td></tr>
+    <tr><th>Livro</th>      <td><%= @order.book.title %></td></tr>
+    <tr><th>Autor</th>      <td><%= @order.book.author %></td></tr>
+    <tr><th>Total</th>      <td>R$ <%= format('%.2f', @order.total) %></td></tr>
+    <tr><th>Status</th>     <td><span class="badge badge-user"><%= @order.status %></span></td></tr>
+    <tr><th>Criado em</th>  <td><%= @order.created_at.strftime("%d/%m/%Y %H:%M") %></td></tr>
+  </table>
+</div>

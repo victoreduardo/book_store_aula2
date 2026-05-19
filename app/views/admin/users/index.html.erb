@@ -1,0 +1,28 @@
+<div class="lab-notice"><strong>ADMIN PANEL</strong> · Acessível via JWT com role=admin (Desafios 03 e 06)</div>
+<h1 style="margin-bottom:1.5rem;">Gerenciar Usuários</h1>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>Email</th><th>Role</th><th>Créditos</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.id %></td>
+          <td><%= user.name %></td>
+          <td><%= user.email %></td>
+          <td><span class="badge badge-<%= user.role %>"><%= user.role %></span></td>
+          <td><%= user.credits %></td>
+          <td>
+            <% unless user.id == current_user.id %>
+              <%= button_to "Remover", admin_user_path(user), method: :delete,
+                  class: "btn btn-danger btn-sm",
+                  data: { confirm: "Remover #{user.email}?" } %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

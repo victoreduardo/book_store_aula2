@@ -1,0 +1,24 @@
+<div style="max-width:500px; margin:2rem auto;">
+  <div class="card">
+    <div class="lab-notice"><strong>LAB E02</strong> · Desafio 07 — alvo do ataque CSRF</div>
+    <h2 style="margin-bottom:0.5rem;">Meu Perfil</h2>
+
+    <div style="margin-bottom:1.5rem; padding:1rem; background:#f8f9fa; border-radius:6px; font-size:14px;">
+      <div><strong>ID:</strong> <%= current_user.id %></div>
+      <div><strong>Role:</strong> <span class="badge badge-<%= current_user.role %>"><%= current_user.role %></span></div>
+      <div><strong>Créditos:</strong> <%= current_user.credits %></div>
+    </div>
+
+    <%= form_with url: profile_users_path, method: :patch do |f| %>
+      <div class="form-group">
+        <%= f.label :name, "Nome" %>
+        <%= f.text_field :name, name: "user[name]", value: current_user.name %>
+      </div>
+      <div class="form-group">
+        <%= f.label :email, "Email" %>
+        <%= f.email_field :email, name: "user[email]", value: current_user.email %>
+      </div>
+      <%= f.submit "Salvar alterações", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>
